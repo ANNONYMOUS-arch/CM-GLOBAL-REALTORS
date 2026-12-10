@@ -23,67 +23,57 @@ export function HomePage() {
 
   return (
     <div>
-      {/* Hero Section featuring Promotional Banner */}
+      {/* Hero Section featuring Official Promotional Banner */}
       <section
         aria-label="Company Hero Banner"
-        className="bg-slate-50 border-b border-slate-200 py-8 sm:py-12"
+        className="bg-[#0B1F3A] text-white border-b border-white/10 py-10 sm:py-14 lg:py-16"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-            className="rounded-2xl overflow-hidden border border-slate-200 bg-[#0B1F3A] shadow-xl"
+            className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center"
           >
-            {/* Mobile view: 16:9 image stacked cleanly above copy */}
-            <div className="md:hidden">
-              <div className="aspect-video w-full overflow-hidden">
-                <OptimizedImage
-                  src={COMPANY_IMAGES.heroBanner}
-                  alt="Modern residential estate development showcasing CM GLOBAL REALTORS LTD vision"
-                  className="w-full h-full object-cover"
-                  lazy={false}
-                  fallbackTitle={COMPANY_INFO.name}
-                />
+            <div className="lg:col-span-5 space-y-6">
+              <div className="space-y-3">
+                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-amber-300">
+                  {COMPANY_INFO.name}
+                </p>
+                <h1 className="font-display text-4xl sm:text-5xl font-bold tracking-tight text-white leading-[1.08]">
+                  {COMPANY_INFO.slogan}
+                </h1>
+                <p className="text-base sm:text-lg text-slate-200 leading-relaxed max-w-xl">
+                  {COMPANY_INFO.heroSupportText}
+                </p>
               </div>
-              <div className="p-6 sm:p-8 text-white space-y-5">
-                <div className="space-y-2">
-                  <p className="text-xs font-semibold uppercase tracking-[0.2em] text-amber-300">
-                    {COMPANY_INFO.name}
-                  </p>
-                  <h1 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-white leading-tight">
-                    {COMPANY_INFO.slogan}
-                  </h1>
-                  <p className="text-base text-slate-200 leading-relaxed">
-                    {COMPANY_INFO.heroSupportText}
-                  </p>
-                </div>
 
-                <div className="flex flex-col sm:flex-row gap-3 pt-1">
-                  <Link
-                    to="/services-contact"
-                    className="min-h-[44px] inline-flex items-center justify-center gap-2 px-6 py-3 bg-[#D97706] hover:bg-[#B45309] text-white text-sm font-semibold rounded-lg transition-colors whitespace-nowrap"
-                  >
-                    <span>Explore Our Services</span>
-                    <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                  </Link>
-                  <Link
-                    to="/services-contact#contact"
-                    className="min-h-[44px] inline-flex items-center justify-center px-6 py-3 bg-white/10 hover:bg-white/20 text-white border border-white/25 text-sm font-semibold rounded-lg transition-colors whitespace-nowrap"
-                  >
-                    Contact Us
-                  </Link>
-                </div>
+              <div className="flex flex-wrap items-center gap-3.5 pt-1">
+                <Link
+                  to="/services-contact"
+                  className="min-h-[44px] inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-[#D97706] hover:bg-[#B45309] text-white text-sm font-semibold rounded-lg transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                >
+                  <span>Explore Our Services</span>
+                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                </Link>
+                <Link
+                  to="/services-contact#contact"
+                  className="min-h-[44px] inline-flex items-center justify-center px-6 py-3.5 bg-white text-[#0B1F3A] hover:bg-slate-100 text-sm font-semibold rounded-lg transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F59E0B]"
+                >
+                  Contact Us
+                </Link>
+              </div>
 
-                <div className="pt-4 border-t border-white/15 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-slate-200">
+              <div className="pt-5 border-t border-white/15 space-y-2.5 text-xs sm:text-sm text-slate-200">
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
                   <a
                     href={primaryPhone.telHref}
                     className="inline-flex items-center gap-1.5 hover:text-amber-300 transition-colors tabular-nums"
                   >
-                    <Phone className="w-3.5 h-3.5 text-[#F59E0B]" aria-hidden="true" />
-                    {primaryPhone.display}
+                    <Phone className="w-4 h-4 text-[#F59E0B]" aria-hidden="true" />
+                    <span>{primaryPhone.display}</span>
                   </a>
-                  <span className="text-slate-500" aria-hidden="true">
+                  <span className="text-white/30" aria-hidden="true">
                     ·
                   </span>
                   <a
@@ -92,94 +82,36 @@ export function HomePage() {
                   >
                     {secondaryPhone.display}
                   </a>
-                  <span className="text-slate-500" aria-hidden="true">
+                </div>
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
+                  <a
+                    href={COMPANY_INFO.emailHref}
+                    className="inline-flex items-center gap-1.5 hover:text-amber-300 transition-colors"
+                  >
+                    <Mail className="w-4 h-4 text-[#F59E0B]" aria-hidden="true" />
+                    <span>{COMPANY_INFO.email}</span>
+                  </a>
+                  <span className="text-white/30 hidden sm:inline" aria-hidden="true">
                     ·
                   </span>
-                  <span className="inline-flex items-center gap-1.5">
-                    <MapPin className="w-3.5 h-3.5 text-[#F59E0B]" aria-hidden="true" />
-                    {COMPANY_INFO.shortLocation}
+                  <span className="inline-flex items-center gap-1.5 text-slate-300">
+                    <MapPin className="w-4 h-4 text-[#F59E0B]" aria-hidden="true" />
+                    <span>{COMPANY_INFO.shortLocation}</span>
                   </span>
                 </div>
               </div>
             </div>
 
-            {/* Tablet & Desktop view: True 16:9 Proportional Promotional Banner */}
-            <div className="hidden md:block relative aspect-video w-full overflow-hidden">
-              <OptimizedImage
-                src={COMPANY_IMAGES.heroBanner}
-                alt="CM GLOBAL REALTORS LTD promotional banner with contemporary property development imagery"
-                className="w-full h-full object-cover"
-                lazy={false}
-                fallbackTitle={COMPANY_INFO.name}
-              />
-              <div
-                aria-hidden="true"
-                className="absolute inset-0 bg-gradient-to-r from-[#0B1F3A]/95 via-[#0B1F3A]/80 to-[#0B1F3A]/20"
-              />
-
-              <div className="absolute inset-0 flex flex-col justify-between p-10 lg:p-14 xl:p-16">
-                <div className="flex items-center justify-between gap-6">
-                  <div className="text-xs font-semibold uppercase tracking-[0.22em] text-amber-300">
-                    {COMPANY_INFO.name}
-                  </div>
-                  <div className="text-xs text-slate-200 flex items-center gap-2">
-                    <MapPin className="w-3.5 h-3.5 text-[#F59E0B]" aria-hidden="true" />
-                    <span>{COMPANY_INFO.shortLocation}</span>
-                  </div>
-                </div>
-
-                <div className="max-w-2xl space-y-5">
-                  <h1 className="font-display text-4xl lg:text-5xl xl:text-6xl font-bold tracking-tight text-white leading-[1.1]">
-                    {COMPANY_INFO.slogan}
-                  </h1>
-                  <p className="text-lg lg:text-xl text-slate-100 leading-relaxed max-w-xl">
-                    {COMPANY_INFO.heroSupportText}
-                  </p>
-                  <div className="flex flex-wrap items-center gap-4 pt-2">
-                    <Link
-                      to="/services-contact"
-                      className="inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-[#D97706] hover:bg-[#B45309] text-white text-sm font-semibold rounded-lg transition-colors whitespace-nowrap shrink-0 shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-                    >
-                      <span>Explore Our Services</span>
-                      <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                    </Link>
-                    <Link
-                      to="/services-contact#contact"
-                      className="inline-flex items-center justify-center px-7 py-3.5 bg-white text-[#0B1F3A] hover:bg-slate-100 text-sm font-semibold rounded-lg transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F59E0B]"
-                    >
-                      Contact Us
-                    </Link>
-                  </div>
-                </div>
-
-                <div className="pt-5 border-t border-white/15 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs lg:text-sm text-slate-200">
-                  <a
-                    href={primaryPhone.telHref}
-                    className="inline-flex items-center gap-2 hover:text-amber-300 transition-colors tabular-nums"
-                  >
-                    <Phone className="w-4 h-4 text-[#F59E0B]" aria-hidden="true" />
-                    <span>{primaryPhone.display}</span>
-                  </a>
-                  <span className="text-white/30" aria-hidden="true">
-                    /
-                  </span>
-                  <a
-                    href={secondaryPhone.telHref}
-                    className="inline-flex items-center gap-2 hover:text-amber-300 transition-colors tabular-nums"
-                  >
-                    <span>{secondaryPhone.display}</span>
-                  </a>
-                  <span className="text-white/30" aria-hidden="true">
-                    /
-                  </span>
-                  <a
-                    href={COMPANY_INFO.emailHref}
-                    className="inline-flex items-center gap-2 hover:text-amber-300 transition-colors"
-                  >
-                    <Mail className="w-4 h-4 text-[#F59E0B]" aria-hidden="true" />
-                    <span>{COMPANY_INFO.email}</span>
-                  </a>
-                </div>
+            <div className="lg:col-span-7">
+              <div className="rounded-2xl overflow-hidden border border-white/15 shadow-2xl bg-[#07162A]">
+                <img
+                  src={COMPANY_IMAGES.promotionalBanner}
+                  alt="CM GLOBAL REALTORS LTD official promotional banner featuring company logo, contact details, slogan From Vision to Value, and property development imagery"
+                  loading="eager"
+                  decoding="async"
+                  referrerPolicy="no-referrer"
+                  className="w-full h-auto block object-contain"
+                />
               </div>
             </div>
           </motion.div>

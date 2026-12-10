@@ -37,7 +37,7 @@ export function AboutPage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             <div className="lg:col-span-6 space-y-6">
               <div className="pt-1">
-                <BrandLogo variant="light" />
+                <BrandLogo variant="light" size="lg" />
               </div>
 
               <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#0B1F3A]">

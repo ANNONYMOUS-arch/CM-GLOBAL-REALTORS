@@ -54,6 +54,8 @@ export const COMPANY_INFO = {
 };
 
 export const COMPANY_IMAGES = {
+  officialLogo: '/assets/aistudio/Screenshot_2026-12-10_172436_e150e16a.png',
+  promotionalBanner: '/assets/aistudio/Screenshot_2026-12-10_172406_dd2069a8.png',
   heroBanner: '/src/assets/images/hero_property_development_1796920481195.jpg',
   aboutArchitecture: '/src/assets/images/about_corporate_architecture_1796920481896.jpg',
   apartmentCourtyard: '/src/assets/images/apartment_complex_courtyard_1796920482770.jpg',

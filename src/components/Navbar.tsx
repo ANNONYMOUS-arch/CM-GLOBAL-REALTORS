@@ -26,7 +26,7 @@ export function Navbar() {
           className="focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#D97706] rounded-md shrink-0"
           aria-label="CM GLOBAL REALTORS LTD Home"
         >
-          <BrandLogo variant="light" compact />
+          <BrandLogo variant="light" compact size="sm" />
         </Link>
 
         <nav
